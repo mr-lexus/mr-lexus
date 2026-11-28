@@ -50,12 +50,31 @@ for (const button of filters) {
   button.addEventListener('click', () => selectFilter(button));
 }
 
-search.addEventListener('input', applyFilters);
-document.querySelector('#reset-search').addEventListener('click', () => {
+toolbar.querySelector('.filters').addEventListener('keydown', (event) => {
+  const toLeft = event.key === 'ArrowLeft';
+  if ((!toLeft && event.key !== 'ArrowRight') || event.altKey || event.ctrlKey || event.metaKey) return;
+  const index = filters.indexOf(event.target);
+  if (index < 0) return;
+  event.preventDefault();
+  const step = toLeft ? -1 : 1;
+  const next = filters[(index + step + filters.length) % filters.length];
+  next.focus();
+  selectFilter(next);
+});
+
+function clearSearch() {
   search.value = '';
   applyFilters();
   search.focus();
+}
+
+search.addEventListener('input', applyFilters);
+search.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !search.value || event.isComposing) return;
+  event.preventDefault();
+  clearSearch();
 });
+document.querySelector('#reset-search').addEventListener('click', clearSearch);
 
 document.addEventListener('keydown', (event) => {
   const editing = event.target instanceof HTMLElement &&
@@ -75,6 +94,7 @@ function initMap(map) {
   const branches = [...branchList.querySelectorAll('.map-branch')];
   const wires = [...map.querySelectorAll('.map-wire')];
   const detail = map.querySelector('.map-detail');
+  const idlePrompt = detail.textContent;
   const type = map.querySelector('.map-type');
   const replay = map.querySelector('.map-replay');
   const count = map.querySelector('.map-linked');
@@ -108,7 +128,7 @@ function initMap(map) {
     const branch = branches[index];
     branch?.classList.add('is-active');
     wires[index]?.classList.add('is-active');
-    detail.textContent = branch?.querySelector('.map-name').textContent ?? 'Select a branch';
+    detail.textContent = branch?.querySelector('.map-name').textContent ?? idlePrompt;
     type.textContent = branch?.dataset.type ?? '';
     type.hidden = !branch;
   }

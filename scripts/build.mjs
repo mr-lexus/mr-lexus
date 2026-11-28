@@ -63,7 +63,7 @@ function renderProject(project) {
             </div>
             <span class="type">${html(project.type)}</span>
             <div class="project-links">
-              ${links.map(({ label, url }) => `<a class="project-link" href="${html(url)}" aria-label="${label} for ${html(project.name)}">${label} <span aria-hidden="true">↗</span></a>`).join('\n              ')}
+              ${links.map(({ label, url }) => `<a class="project-link terminal-button" href="${html(url)}" aria-label="${label} for ${html(project.name)}">${label} <span aria-hidden="true">↗</span></a>`).join('\n              ')}
             </div>
           </li>`;
 }
@@ -109,7 +109,7 @@ function renderMap(projects) {
       <section class="map" aria-labelledby="map-heading">
         <header class="map-bar">
           <h2 id="map-heading"><span class="led" aria-hidden="true"></span> Repository map</h2>
-          <button class="map-replay" type="button" aria-label="Replay branch animation" hidden>
+          <button class="map-replay terminal-button" type="button" aria-label="Replay map animation" hidden>
             <span aria-hidden="true"><span class="map-linked">${count}</span> linked</span><span class="map-restart" aria-hidden="true">↻</span>
           </button>
         </header>
@@ -127,7 +127,7 @@ function renderMap(projects) {
         </div>
         <div class="map-bar map-readout">
           <span class="map-prompt" aria-hidden="true">&gt;</span>
-          <span class="map-detail">Select a branch</span>
+          <span class="map-detail">Select a project</span>
           <span class="map-type" hidden></span>${remaining ? `
           <a class="map-more" href="#projects">+${remaining} in catalog <span aria-hidden="true">↓</span></a>` : ''}
         </div>
@@ -142,13 +142,15 @@ function renderPage(groups, projects) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tools, research, and experiments by mr-lexus.">
-  <meta name="theme-color" content="#10120f">
+  <meta name="theme-color" content="#111111">
   <title>Project Index · mr-lexus</title>
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
   <script src="./catalog.js" defer></script>
+  <script src="./terminal.js" defer></script>
 </head>
 <body id="top">
+  <canvas class="terminal-field" aria-hidden="true"></canvas>
   <a class="skip-link" href="#projects">Skip to projects</a>
   <header class="masthead">
     <div class="shell masthead-inner">
@@ -164,27 +166,28 @@ function renderPage(groups, projects) {
       <div class="hero-content">
         <h1 id="hero-heading">Project<br>Index<span aria-hidden="true">.</span></h1>
         <p>A catalog of my tools, research, and experiments.</p>
-        <a class="browse" href="#projects">Browse projects <span aria-hidden="true">↓</span></a>
+        <a class="browse terminal-button" href="#projects">Browse projects <span aria-hidden="true">↓</span></a>
       </div>${renderMap(projects)}
     </section>
     <section class="catalog" id="projects" aria-labelledby="catalog-heading" tabindex="-1">
       <h2 id="catalog-heading" class="sr-only">Projects</h2>
       <div class="toolbar" hidden>
         <div class="filters" role="group" aria-label="Filter projects">
-          <button type="button" data-filter="all" aria-pressed="true">All <span>${formatCount(projects.length)}</span></button>
-          ${groups.map(({ id, projects }) => `<button type="button" data-filter="${id}" aria-pressed="false">${id === 'open' ? 'Open' : 'Proprietary'} <span>${formatCount(projects.length)}</span></button>`).join('\n          ')}
+          <button class="terminal-button" type="button" data-filter="all" aria-pressed="true">All <span>${formatCount(projects.length)}</span></button>
+          ${groups.map(({ id, projects }) => `<button class="terminal-button" type="button" data-filter="${id}" aria-pressed="false">${id === 'open' ? 'Open' : 'Proprietary'} <span>${formatCount(projects.length)}</span></button>`).join('\n          ')}
         </div>
         <div class="search">
           <label for="project-search" class="sr-only">Search projects</label>
           <span class="search-icon" aria-hidden="true"></span>
-          <input id="project-search" type="search" placeholder="Search projects" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
-          <kbd aria-hidden="true">/</kbd>
+          <span class="search-prompt" aria-hidden="true">&gt;</span>
+          <input id="project-search" type="search" placeholder="Search projects" autocomplete="off" spellcheck="false" aria-keyshortcuts="/ Escape">
+          <kbd aria-hidden="true"><span class="search-slash">/</span><span class="search-escape">Esc</span></kbd>
         </div>
       </div>
       <p class="result-status sr-only" id="result-status" role="status"></p>
       <div class="no-results" hidden>
         <p>No matching projects.</p>
-        <button type="button" id="reset-search">Clear search</button>
+        <button class="terminal-button" type="button" id="reset-search">Clear search</button>
       </div>${groups.map(renderSection).join('')}
     </section>
   </main>

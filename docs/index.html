@@ -5,13 +5,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tools, research, and experiments by mr-lexus.">
-  <meta name="theme-color" content="#10120f">
+  <meta name="theme-color" content="#111111">
   <title>Project Index · mr-lexus</title>
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
   <script src="./catalog.js" defer></script>
+  <script src="./terminal.js" defer></script>
 </head>
 <body id="top">
+  <canvas class="terminal-field" aria-hidden="true"></canvas>
   <a class="skip-link" href="#projects">Skip to projects</a>
   <header class="masthead">
     <div class="shell masthead-inner">
@@ -27,12 +29,12 @@
       <div class="hero-content">
         <h1 id="hero-heading">Project<br>Index<span aria-hidden="true">.</span></h1>
         <p>A catalog of my tools, research, and experiments.</p>
-        <a class="browse" href="#projects">Browse projects <span aria-hidden="true">↓</span></a>
+        <a class="browse terminal-button" href="#projects">Browse projects <span aria-hidden="true">↓</span></a>
       </div>
       <section class="map" aria-labelledby="map-heading">
         <header class="map-bar">
           <h2 id="map-heading"><span class="led" aria-hidden="true"></span> Repository map</h2>
-          <button class="map-replay" type="button" aria-label="Replay branch animation" hidden>
+          <button class="map-replay terminal-button" type="button" aria-label="Replay map animation" hidden>
             <span aria-hidden="true"><span class="map-linked">08</span> linked</span><span class="map-restart" aria-hidden="true">↻</span>
           </button>
         </header>
@@ -119,7 +121,7 @@
         </div>
         <div class="map-bar map-readout">
           <span class="map-prompt" aria-hidden="true">&gt;</span>
-          <span class="map-detail">Select a branch</span>
+          <span class="map-detail">Select a project</span>
           <span class="map-type" hidden></span>
         </div>
       </section>
@@ -128,21 +130,22 @@
       <h2 id="catalog-heading" class="sr-only">Projects</h2>
       <div class="toolbar" hidden>
         <div class="filters" role="group" aria-label="Filter projects">
-          <button type="button" data-filter="all" aria-pressed="true">All <span>08</span></button>
-          <button type="button" data-filter="open" aria-pressed="false">Open <span>08</span></button>
-          <button type="button" data-filter="proprietary" aria-pressed="false">Proprietary <span>00</span></button>
+          <button class="terminal-button" type="button" data-filter="all" aria-pressed="true">All <span>08</span></button>
+          <button class="terminal-button" type="button" data-filter="open" aria-pressed="false">Open <span>08</span></button>
+          <button class="terminal-button" type="button" data-filter="proprietary" aria-pressed="false">Proprietary <span>00</span></button>
         </div>
         <div class="search">
           <label for="project-search" class="sr-only">Search projects</label>
           <span class="search-icon" aria-hidden="true"></span>
-          <input id="project-search" type="search" placeholder="Search projects" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
-          <kbd aria-hidden="true">/</kbd>
+          <span class="search-prompt" aria-hidden="true">&gt;</span>
+          <input id="project-search" type="search" placeholder="Search projects" autocomplete="off" spellcheck="false" aria-keyshortcuts="/ Escape">
+          <kbd aria-hidden="true"><span class="search-slash">/</span><span class="search-escape">Esc</span></kbd>
         </div>
       </div>
       <p class="result-status sr-only" id="result-status" role="status"></p>
       <div class="no-results" hidden>
         <p>No matching projects.</p>
-        <button type="button" id="reset-search">Clear search</button>
+        <button class="terminal-button" type="button" id="reset-search">Clear search</button>
       </div>
       <section class="project-section" data-section="open" aria-labelledby="open-heading">
         <h3 id="open-heading"><span aria-hidden="true">/</span> Open projects</h3>
@@ -154,8 +157,8 @@
             </div>
             <span class="type">Web app</span>
             <div class="project-links">
-              <a class="project-link" href="https://mr-lexus.github.io/CV-Editor/" aria-label="Website for CV Editor">Website <span aria-hidden="true">↗</span></a>
-              <a class="project-link" href="https://github.com/mr-lexus/CV-Editor" aria-label="Source for CV Editor">Source <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://mr-lexus.github.io/CV-Editor/" aria-label="Website for CV Editor">Website <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://github.com/mr-lexus/CV-Editor" aria-label="Source for CV Editor">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
           <li class="project" id="project-2" data-search="Keyboard Vocabulary Trainer KeyboardVocabularyTrainer Web app Practice touch typing while learning English and Russian vocabulary." tabindex="-1">
@@ -165,8 +168,8 @@
             </div>
             <span class="type">Web app</span>
             <div class="project-links">
-              <a class="project-link" href="https://mr-lexus.github.io/KeyboardVocabularyTrainer/" aria-label="Website for Keyboard Vocabulary Trainer">Website <span aria-hidden="true">↗</span></a>
-              <a class="project-link" href="https://github.com/mr-lexus/KeyboardVocabularyTrainer" aria-label="Source for Keyboard Vocabulary Trainer">Source <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://mr-lexus.github.io/KeyboardVocabularyTrainer/" aria-label="Website for Keyboard Vocabulary Trainer">Website <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://github.com/mr-lexus/KeyboardVocabularyTrainer" aria-label="Source for Keyboard Vocabulary Trainer">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
           <li class="project" id="project-3" data-search="Human ECMAScript human-ecmascript Research Explore JavaScript through ECMA-262, executable examples, and versioned engine evidence." tabindex="-1">
@@ -176,8 +179,8 @@
             </div>
             <span class="type">Research</span>
             <div class="project-links">
-              <a class="project-link" href="https://mr-lexus.github.io/human-ecmascript/" aria-label="Website for Human ECMAScript">Website <span aria-hidden="true">↗</span></a>
-              <a class="project-link" href="https://github.com/mr-lexus/human-ecmascript" aria-label="Source for Human ECMAScript">Source <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://mr-lexus.github.io/human-ecmascript/" aria-label="Website for Human ECMAScript">Website <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://github.com/mr-lexus/human-ecmascript" aria-label="Source for Human ECMAScript">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
           <li class="project" id="project-4" data-search="HotYap hot-yap Desktop app Dictate Russian speech with English technical terms using local speech recognition." tabindex="-1">
@@ -187,8 +190,8 @@
             </div>
             <span class="type">Desktop app</span>
             <div class="project-links">
-              <a class="project-link" href="https://mr-lexus.github.io/hot-yap/" aria-label="Website for HotYap">Website <span aria-hidden="true">↗</span></a>
-              <a class="project-link" href="https://github.com/mr-lexus/hot-yap" aria-label="Source for HotYap">Source <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://mr-lexus.github.io/hot-yap/" aria-label="Website for HotYap">Website <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://github.com/mr-lexus/hot-yap" aria-label="Source for HotYap">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
           <li class="project" id="project-5" data-search="Babel Hack babelhack Desktop app Translate system audio live and read the original speech and translation in an overlay." tabindex="-1">
@@ -198,8 +201,8 @@
             </div>
             <span class="type">Desktop app</span>
             <div class="project-links">
-              <a class="project-link" href="https://mr-lexus.github.io/babelhack/" aria-label="Website for Babel Hack">Website <span aria-hidden="true">↗</span></a>
-              <a class="project-link" href="https://github.com/mr-lexus/babelhack" aria-label="Source for Babel Hack">Source <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://mr-lexus.github.io/babelhack/" aria-label="Website for Babel Hack">Website <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://github.com/mr-lexus/babelhack" aria-label="Source for Babel Hack">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
           <li class="project" id="project-6" data-search="Product Foundation ProductFoundation Foundation A TypeScript foundation for long-lived apps across web, mobile, and desktop." tabindex="-1">
@@ -209,7 +212,7 @@
             </div>
             <span class="type">Foundation</span>
             <div class="project-links">
-              <a class="project-link" href="https://github.com/mr-lexus/ProductFoundation" aria-label="Source for Product Foundation">Source <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://github.com/mr-lexus/ProductFoundation" aria-label="Source for Product Foundation">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
           <li class="project" id="project-7" data-search="RuntimeHell RuntimeHell Desktop app Run JavaScript and TypeScript across engines, inspect their behavior, and compare performance." tabindex="-1">
@@ -219,8 +222,8 @@
             </div>
             <span class="type">Desktop app</span>
             <div class="project-links">
-              <a class="project-link" href="https://mr-lexus.github.io/RuntimeHell/" aria-label="Website for RuntimeHell">Website <span aria-hidden="true">↗</span></a>
-              <a class="project-link" href="https://github.com/mr-lexus/RuntimeHell" aria-label="Source for RuntimeHell">Source <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://mr-lexus.github.io/RuntimeHell/" aria-label="Website for RuntimeHell">Website <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://github.com/mr-lexus/RuntimeHell" aria-label="Source for RuntimeHell">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
           <li class="project" id="project-8" data-search="ACC Ovelair ACCOvelair Desktop app A customizable Windows HUD for Assetto Corsa Competizione, with radar, timing, and telemetry." tabindex="-1">
@@ -230,8 +233,8 @@
             </div>
             <span class="type">Desktop app</span>
             <div class="project-links">
-              <a class="project-link" href="https://mr-lexus.github.io/ACCOvelair/" aria-label="Website for ACC Ovelair">Website <span aria-hidden="true">↗</span></a>
-              <a class="project-link" href="https://github.com/mr-lexus/ACCOvelair" aria-label="Source for ACC Ovelair">Source <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://mr-lexus.github.io/ACCOvelair/" aria-label="Website for ACC Ovelair">Website <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://github.com/mr-lexus/ACCOvelair" aria-label="Source for ACC Ovelair">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
         </ul>
