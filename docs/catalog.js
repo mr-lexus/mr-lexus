@@ -98,7 +98,6 @@ function initMap(map) {
   const type = map.querySelector('.map-type');
   const replay = map.querySelector('.map-replay');
   const count = map.querySelector('.map-linked');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let active = -1;
   let pointerFrame = 0;
 
@@ -113,7 +112,6 @@ function initMap(map) {
 
   function startBoot() {
     finishBoot();
-    if (reducedMotion.matches) return;
     // Flush the removed animation so clicking replay can restart it mid-sequence.
     void plot.offsetWidth;
     displayCount(0);
@@ -148,7 +146,6 @@ function initMap(map) {
       const rowHeight = branchBounds.height / branches.length;
       const row = Math.floor((event.clientY - branchBounds.top) / rowHeight);
       setActive(Math.max(0, Math.min(branches.length - 1, row)));
-      if (reducedMotion.matches) return;
       const snap = (coordinate) => `${Math.round(coordinate / 6) * 6}px`;
       plot.style.setProperty('--pointer-x', snap(event.clientX - plotBounds.left));
       plot.style.setProperty('--pointer-y', snap(event.clientY - plotBounds.top));
@@ -182,15 +179,8 @@ function initMap(map) {
     else displayCount(index + 1);
   });
   replay.addEventListener('click', startBoot);
-  reducedMotion.addEventListener('change', () => {
-    replay.hidden = reducedMotion.matches;
-    if (reducedMotion.matches) {
-      clearPointer();
-      finishBoot();
-    }
-  });
 
-  replay.hidden = reducedMotion.matches;
+  replay.hidden = false;
   startBoot();
 }
 

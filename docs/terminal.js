@@ -4,7 +4,6 @@ function initTerminalField(canvas) {
   const context = canvas.getContext('2d');
   if (!context) return;
 
-  const staticField = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
   const cell = 20;
   const glyphs = '01·:+/[]<>░';
   const decay = 940;
@@ -88,7 +87,7 @@ function initTerminalField(canvas) {
   }
 
   function recordPointer(event) {
-    if (staticField.matches || event.pointerType === 'touch') return;
+    if (event.pointerType === 'touch') return;
     const x = Math.floor(event.clientX / cell);
     const y = Math.floor(event.clientY / cell);
     if (pointer?.x === x && pointer.y === y) return;
@@ -114,7 +113,7 @@ function initTerminalField(canvas) {
 
   function syncMotion() {
     cancelAnimationFrame(frame);
-    if (staticField.matches || document.hidden) {
+    if (document.hidden) {
       clearPointer();
       wake.clear();
       context.clearRect(0, 0, width, height);
@@ -130,7 +129,6 @@ function initTerminalField(canvas) {
   document.documentElement.addEventListener('pointerleave', clearPointer);
   window.addEventListener('blur', clearPointer);
   document.addEventListener('visibilitychange', syncMotion);
-  staticField.addEventListener('change', syncMotion);
 }
 
 const terminalField = document.querySelector('.terminal-field');
