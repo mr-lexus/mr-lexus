@@ -29,54 +29,100 @@
         <p>A catalog of my tools, research, and experiments.</p>
         <a class="browse" href="#projects">Browse projects <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="map" aria-hidden="true">
-        <div class="map-bar"><span><span class="led"></span> Repository map</span><span>git / mr-lexus</span></div>
-          <div class="map-plot" aria-hidden="true">
-            <pre class="map-wiring">           ┌───────────────────────────────────────<span>◉</span>
-           │
-           │     ┌─────────────────────────────────<span>◉</span>
-           │     │
-           │     │     ┌───────────────────────────<span>◉</span>
-           │     │     │
-           │     │     │     ┌─────────────────────<span>◉</span>
-           │     │     │     │
-           │     │     │     │
-           │     │     │     │
-  <span>▸</span><span>■</span>━━━━━━━┿━━━━━┿━━━━━┿━━━━━┿━━━━━━━━━━━━╸
-           │     │     │     │
-           │     │     │     │
-           │     │     │     │
-           │     │     │     └─────────────────────<span>◉</span>
-           │     │     │
-           │     │     └───────────────────────────<span>◉</span>
-           │     │
-           │     └─────────────────────────────────<span>◉</span>
-           │
-           └───────────────────────────────────────<span>◉</span></pre>
-            <pre class="map-wiring map-sweep">           ┌───────────────────────────────────────<span>◉</span>
-           │
-           │     ┌─────────────────────────────────<span>◉</span>
-           │     │
-           │     │     ┌───────────────────────────<span>◉</span>
-           │     │     │
-           │     │     │     ┌─────────────────────<span>◉</span>
-           │     │     │     │
-           │     │     │     │
-           │     │     │     │
-  <span>▸</span><span>■</span>━━━━━━━┿━━━━━┿━━━━━┿━━━━━┿━━━━━━━━━━━━╸
-           │     │     │     │
-           │     │     │     │
-           │     │     │     │
-           │     │     │     └─────────────────────<span>◉</span>
-           │     │     │
-           │     │     └───────────────────────────<span>◉</span>
-           │     │
-           │     └─────────────────────────────────<span>◉</span>
-           │
-           └───────────────────────────────────────<span>◉</span></pre>
+      <section class="map" aria-labelledby="map-heading">
+        <header class="map-bar">
+          <h2 id="map-heading"><span class="led" aria-hidden="true"></span> Repository map</h2>
+          <button class="map-replay" type="button" aria-label="Replay branch animation" hidden>
+            <span aria-hidden="true"><span class="map-linked">08</span> linked</span><span class="map-restart" aria-hidden="true">↻</span>
+          </button>
+        </header>
+        <div class="map-plot" style="--lanes:8;--root-row:7;--columns:24">
+          <div class="map-routing" aria-hidden="true">
+            <div class="map-wiring">
+              <span class="map-trunk"><span>▸■</span>──┼──┼──┼──┼</span>
+              <div class="map-wire" style="--column:4;--lane:0;--stem-row:1" data-rises>
+                <pre class="map-stem">│
+│
+│
+│
+│
+│</pre>
+                <span class="map-arm">┌───────────────────</span>
+              </div>
+              <div class="map-wire" style="--column:7;--lane:1;--stem-row:3" data-rises>
+                <pre class="map-stem">│
+│
+│
+│</pre>
+                <span class="map-arm">┌────────────────</span>
+              </div>
+              <div class="map-wire" style="--column:10;--lane:2;--stem-row:5" data-rises>
+                <pre class="map-stem">│
+│</pre>
+                <span class="map-arm">┌─────────────</span>
+              </div>
+              <div class="map-wire" style="--column:13;--lane:3;--stem-row:7" data-rises>
+                <span class="map-arm">┌──────────</span>
+              </div>
+              <div class="map-wire" style="--column:13;--lane:4;--stem-row:8">
+                <span class="map-arm">└──────────</span>
+              </div>
+              <div class="map-wire" style="--column:10;--lane:5;--stem-row:8">
+                <pre class="map-stem">│
+│</pre>
+                <span class="map-arm">└─────────────</span>
+              </div>
+              <div class="map-wire" style="--column:7;--lane:6;--stem-row:8">
+                <pre class="map-stem">│
+│
+│
+│</pre>
+                <span class="map-arm">└────────────────</span>
+              </div>
+              <div class="map-wire" style="--column:4;--lane:7;--stem-row:8">
+                <pre class="map-stem">│
+│
+│
+│
+│
+│</pre>
+                <span class="map-arm">└───────────────────</span>
+              </div>
+            </div>
           </div>
-        <div class="map-bar map-legend"><span><span class="map-count">08</span> open</span><span><span class="map-count">00</span> proprietary</span></div>
-      </div>
+          <ul class="map-branches" aria-label="Projects on the map" role="list">
+            <li style="--lane:0">
+              <a class="map-branch" href="#project-1" data-type="Web app" title="CV Editor"><span class="map-node" aria-hidden="true">◉</span><span class="map-name">CV Editor</span><span class="map-enter" aria-hidden="true">↳</span></a>
+            </li>
+            <li style="--lane:1">
+              <a class="map-branch" href="#project-2" data-type="Web app" title="Keyboard Vocabulary Trainer"><span class="map-node" aria-hidden="true">◉</span><span class="map-name">Keyboard Vocabulary Trainer</span><span class="map-enter" aria-hidden="true">↳</span></a>
+            </li>
+            <li style="--lane:2">
+              <a class="map-branch" href="#project-3" data-type="Research" title="Human ECMAScript"><span class="map-node" aria-hidden="true">◉</span><span class="map-name">Human ECMAScript</span><span class="map-enter" aria-hidden="true">↳</span></a>
+            </li>
+            <li style="--lane:3">
+              <a class="map-branch" href="#project-4" data-type="Desktop app" title="HotYap"><span class="map-node" aria-hidden="true">◉</span><span class="map-name">HotYap</span><span class="map-enter" aria-hidden="true">↳</span></a>
+            </li>
+            <li style="--lane:4">
+              <a class="map-branch" href="#project-5" data-type="Desktop app" title="Babel Hack"><span class="map-node" aria-hidden="true">◉</span><span class="map-name">Babel Hack</span><span class="map-enter" aria-hidden="true">↳</span></a>
+            </li>
+            <li style="--lane:5">
+              <a class="map-branch" href="#project-6" data-type="Foundation" title="Product Foundation"><span class="map-node" aria-hidden="true">◉</span><span class="map-name">Product Foundation</span><span class="map-enter" aria-hidden="true">↳</span></a>
+            </li>
+            <li style="--lane:6">
+              <a class="map-branch" href="#project-7" data-type="Desktop app" title="RuntimeHell"><span class="map-node" aria-hidden="true">◉</span><span class="map-name">RuntimeHell</span><span class="map-enter" aria-hidden="true">↳</span></a>
+            </li>
+            <li style="--lane:7">
+              <a class="map-branch" href="#project-8" data-type="Desktop app" title="ACC Ovelair"><span class="map-node" aria-hidden="true">◉</span><span class="map-name">ACC Ovelair</span><span class="map-enter" aria-hidden="true">↳</span></a>
+            </li>
+          </ul>
+        </div>
+        <div class="map-bar map-readout">
+          <span class="map-prompt" aria-hidden="true">&gt;</span>
+          <span class="map-detail">Select a branch</span>
+          <span class="map-type" hidden></span>
+        </div>
+      </section>
     </section>
     <section class="catalog" id="projects" aria-labelledby="catalog-heading" tabindex="-1">
       <h2 id="catalog-heading" class="sr-only">Projects</h2>
@@ -101,7 +147,7 @@
       <section class="project-section" data-section="open" aria-labelledby="open-heading">
         <h3 id="open-heading"><span aria-hidden="true">/</span> Open projects</h3>
         <ul class="project-list" role="list">
-          <li class="project" data-search="CV Editor CV-Editor Web app Build multilingual résumés for individual vacancies, with live preview and PDF export.">
+          <li class="project" id="project-1" data-search="CV Editor CV-Editor Web app Build multilingual résumés for individual vacancies, with live preview and PDF export." tabindex="-1">
             <div class="project-info">
               <h4>CV Editor</h4>
               <p>Build multilingual résumés for individual vacancies, with live preview and PDF export.</p>
@@ -112,7 +158,7 @@
               <a class="project-link" href="https://github.com/mr-lexus/CV-Editor" aria-label="Source for CV Editor">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
-          <li class="project" data-search="Keyboard Vocabulary Trainer KeyboardVocabularyTrainer Web app Practice touch typing while learning English and Russian vocabulary.">
+          <li class="project" id="project-2" data-search="Keyboard Vocabulary Trainer KeyboardVocabularyTrainer Web app Practice touch typing while learning English and Russian vocabulary." tabindex="-1">
             <div class="project-info">
               <h4>Keyboard Vocabulary Trainer</h4>
               <p>Practice touch typing while learning English and Russian vocabulary.</p>
@@ -123,7 +169,7 @@
               <a class="project-link" href="https://github.com/mr-lexus/KeyboardVocabularyTrainer" aria-label="Source for Keyboard Vocabulary Trainer">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
-          <li class="project" data-search="Human ECMAScript human-ecmascript Research Explore JavaScript through ECMA-262, executable examples, and versioned engine evidence.">
+          <li class="project" id="project-3" data-search="Human ECMAScript human-ecmascript Research Explore JavaScript through ECMA-262, executable examples, and versioned engine evidence." tabindex="-1">
             <div class="project-info">
               <h4>Human ECMAScript</h4>
               <p>Explore JavaScript through ECMA-262, executable examples, and versioned engine evidence.</p>
@@ -134,7 +180,7 @@
               <a class="project-link" href="https://github.com/mr-lexus/human-ecmascript" aria-label="Source for Human ECMAScript">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
-          <li class="project" data-search="HotYap hot-yap Desktop app Dictate Russian speech with English technical terms using local speech recognition.">
+          <li class="project" id="project-4" data-search="HotYap hot-yap Desktop app Dictate Russian speech with English technical terms using local speech recognition." tabindex="-1">
             <div class="project-info">
               <h4>HotYap</h4>
               <p>Dictate Russian speech with English technical terms using local speech recognition.</p>
@@ -145,7 +191,7 @@
               <a class="project-link" href="https://github.com/mr-lexus/hot-yap" aria-label="Source for HotYap">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
-          <li class="project" data-search="Babel Hack babelhack Desktop app Translate system audio live and read the original speech and translation in an overlay.">
+          <li class="project" id="project-5" data-search="Babel Hack babelhack Desktop app Translate system audio live and read the original speech and translation in an overlay." tabindex="-1">
             <div class="project-info">
               <h4>Babel Hack</h4>
               <p>Translate system audio live and read the original speech and translation in an overlay.</p>
@@ -156,7 +202,7 @@
               <a class="project-link" href="https://github.com/mr-lexus/babelhack" aria-label="Source for Babel Hack">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
-          <li class="project" data-search="Product Foundation ProductFoundation Foundation A TypeScript foundation for long-lived apps across web, mobile, and desktop.">
+          <li class="project" id="project-6" data-search="Product Foundation ProductFoundation Foundation A TypeScript foundation for long-lived apps across web, mobile, and desktop." tabindex="-1">
             <div class="project-info">
               <h4>Product Foundation</h4>
               <p>A TypeScript foundation for long-lived apps across web, mobile, and desktop.</p>
@@ -166,7 +212,7 @@
               <a class="project-link" href="https://github.com/mr-lexus/ProductFoundation" aria-label="Source for Product Foundation">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
-          <li class="project" data-search="RuntimeHell RuntimeHell Desktop app Run JavaScript and TypeScript across engines, inspect their behavior, and compare performance.">
+          <li class="project" id="project-7" data-search="RuntimeHell RuntimeHell Desktop app Run JavaScript and TypeScript across engines, inspect their behavior, and compare performance." tabindex="-1">
             <div class="project-info">
               <h4>RuntimeHell</h4>
               <p>Run JavaScript and TypeScript across engines, inspect their behavior, and compare performance.</p>
@@ -177,7 +223,7 @@
               <a class="project-link" href="https://github.com/mr-lexus/RuntimeHell" aria-label="Source for RuntimeHell">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
-          <li class="project" data-search="ACC Ovelair ACCOvelair Desktop app A customizable Windows HUD for Assetto Corsa Competizione, with radar, timing, and telemetry.">
+          <li class="project" id="project-8" data-search="ACC Ovelair ACCOvelair Desktop app A customizable Windows HUD for Assetto Corsa Competizione, with radar, timing, and telemetry." tabindex="-1">
             <div class="project-info">
               <h4>ACC Ovelair</h4>
               <p>A customizable Windows HUD for Assetto Corsa Competizione, with radar, timing, and telemetry.</p>
