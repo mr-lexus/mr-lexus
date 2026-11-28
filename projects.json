@@ -1,0 +1,65 @@
+[
+  {
+    "name": "CV Editor",
+    "description": "Build multilingual résumés for individual vacancies, with live preview and PDF export.",
+    "type": "Web app",
+    "visibility": "open",
+    "repository": "https://github.com/mr-lexus/CV-Editor",
+    "website": "https://mr-lexus.github.io/CV-Editor/"
+  },
+  {
+    "name": "Keyboard Vocabulary Trainer",
+    "description": "Practice touch typing while learning English and Russian vocabulary.",
+    "type": "Web app",
+    "visibility": "open",
+    "repository": "https://github.com/mr-lexus/KeyboardVocabularyTrainer",
+    "website": "https://mr-lexus.github.io/KeyboardVocabularyTrainer/"
+  },
+  {
+    "name": "Human ECMAScript",
+    "description": "Explore JavaScript through ECMA-262, executable examples, and versioned engine evidence.",
+    "type": "Research",
+    "visibility": "open",
+    "repository": "https://github.com/mr-lexus/human-ecmascript",
+    "website": "https://mr-lexus.github.io/human-ecmascript/"
+  },
+  {
+    "name": "HotYap",
+    "description": "Dictate Russian speech with English technical terms using local speech recognition.",
+    "type": "Desktop app",
+    "visibility": "open",
+    "repository": "https://github.com/mr-lexus/hot-yap",
+    "website": "https://mr-lexus.github.io/hot-yap/"
+  },
+  {
+    "name": "Babel Hack",
+    "description": "Translate system audio live and read the original speech and translation in an overlay.",
+    "type": "Desktop app",
+    "visibility": "open",
+    "repository": "https://github.com/mr-lexus/babelhack",
+    "website": "https://mr-lexus.github.io/babelhack/"
+  },
+  {
+    "name": "Product Foundation",
+    "description": "A TypeScript foundation for long-lived apps across web, mobile, and desktop.",
+    "type": "Foundation",
+    "visibility": "open",
+    "repository": "https://github.com/mr-lexus/ProductFoundation"
+  },
+  {
+    "name": "RuntimeHell",
+    "description": "Run JavaScript and TypeScript across engines, inspect their behavior, and compare performance.",
+    "type": "Desktop app",
+    "visibility": "open",
+    "repository": "https://github.com/mr-lexus/RuntimeHell",
+    "website": "https://mr-lexus.github.io/RuntimeHell/"
+  },
+  {
+    "name": "ACC Ovelair",
+    "description": "A customizable Windows HUD for Assetto Corsa Competizione, with radar, timing, and telemetry.",
+    "type": "Desktop app",
+    "visibility": "open",
+    "repository": "https://github.com/mr-lexus/ACCOvelair",
+    "website": "https://mr-lexus.github.io/ACCOvelair/"
+  }
+]
