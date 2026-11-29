@@ -133,3 +133,22 @@ function initTerminalField(canvas) {
 
 const terminalField = document.querySelector('.terminal-field');
 if (terminalField) initTerminalField(terminalField);
+
+function initHeadingGlitch(heading) {
+  function glitch() {
+    if (!document.hidden) heading.classList.add('is-glitching');
+
+    // Favor shorter pauses within 10–100 seconds for a 30-second mean.
+    const delay = 10_000 + 90_000 * Math.random() ** 3.5;
+    window.setTimeout(glitch, delay);
+  }
+
+  heading.addEventListener('animationend', (event) => {
+    if (event.animationName === 'index-glitch-caret') heading.classList.remove('is-glitching');
+  });
+
+  glitch();
+}
+
+const heroHeading = document.querySelector('#hero-heading');
+if (heroHeading) initHeadingGlitch(heroHeading);

@@ -171,7 +171,9 @@ function renderPage(groups, projects, { stylesheet, catalogScript, terminalScrip
   <main class="shell">
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-content">
-        <h1 id="hero-heading">Project<br>Index<span aria-hidden="true">.</span></h1>
+        <h1 id="hero-heading"><span class="hero-title-word">Project</span><br>
+          <span class="hero-index"><span class="hero-title-word hero-index-text">Index</span><span class="hero-index-slices" aria-hidden="true" data-text="Index"></span></span><span class="hero-caret" aria-hidden="true">.</span>
+        </h1>
         <p>A catalog of my tools, research, and experiments.</p>
         <a class="browse terminal-button" href="#projects">Browse projects <span aria-hidden="true">↓</span></a>
       </div>${renderMap(projects)}

@@ -176,6 +176,7 @@ button {
 }
 
 .hero h1 {
+  --index-glitch-timing: 200ms steps(1, end) 120ms;
   margin: 0 0 22px -.06em;
   font-size: min(clamp(68px, 8.8vw, 144px), 21cqi);
   font-weight: 900;
@@ -184,11 +185,65 @@ button {
   text-transform: uppercase;
 }
 
-.hero h1 span {
+.hero-index {
+  position: relative;
+  display: inline-block;
+  --upper-slice-start: 30%;
+  --upper-slice-end: 42%;
+  --lower-slice-start: 65%;
+  --lower-slice-end: 77%;
+}
+
+@supports (background-clip: text) {
+  .hero-title-word,
+  .hero-index-slices::before,
+  .hero-index-slices::after {
+    color: transparent;
+    background: linear-gradient(transparent 0 3px, #00000010 3px) 0 0 / 100% 4px var(--text);
+    background-clip: text;
+  }
+}
+
+.hero-index-text {
+  display: block;
+}
+
+.hero-index-slices::before,
+.hero-index-slices::after {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  content: attr(data-text);
+}
+
+.hero-index-slices::before {
+  --slice-shift: -3px;
+  clip-path: inset(var(--upper-slice-start) -.1em calc(100% - var(--upper-slice-end)));
+}
+
+.hero-index-slices::after {
+  --slice-shift: 2px;
+  clip-path: inset(var(--lower-slice-start) -.1em calc(100% - var(--lower-slice-end)));
+}
+
+.hero-caret {
   display: inline-block;
   margin-left: .02em;
   color: var(--accent);
-  animation: boot-caret 700ms steps(1, end) 1;
+}
+
+.is-glitching .hero-index-text {
+  animation: index-glitch-mask var(--index-glitch-timing);
+}
+
+.is-glitching .hero-index-slices::before,
+.is-glitching .hero-index-slices::after {
+  animation: index-glitch-slice var(--index-glitch-timing);
+}
+
+.is-glitching .hero-caret {
+  animation: index-glitch-caret var(--index-glitch-timing);
 }
 
 .hero:not(:has(.map)) {
@@ -511,9 +566,28 @@ button {
   content: "";
 }
 
-@keyframes boot-caret {
-  0%, 52% { opacity: .22; }
-  28%, 80%, 100% { opacity: 1; }
+@keyframes index-glitch-caret {
+  0% { opacity: .32; }
+  25% { opacity: 1; filter: brightness(1.18) drop-shadow(0 0 .035em var(--accent)); }
+  70% { filter: none; }
+}
+
+@keyframes index-glitch-mask {
+  25% {
+    mask-image: linear-gradient(
+      #000 0 var(--upper-slice-start),
+      transparent var(--upper-slice-start) var(--upper-slice-end),
+      #000 var(--upper-slice-end) var(--lower-slice-start),
+      transparent var(--lower-slice-start) var(--lower-slice-end),
+      #000 var(--lower-slice-end)
+    );
+  }
+  70% { mask-image: none; }
+}
+
+@keyframes index-glitch-slice {
+  25% { opacity: 1; transform: translateX(var(--slice-shift)); }
+  70% { opacity: 0; transform: none; }
 }
 
 @keyframes draw-horizontal {
