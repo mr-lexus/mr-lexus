@@ -753,6 +753,8 @@ kbd {
 }
 
 .project {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(110px, 16%) max-content;
   align-items: center;
@@ -761,14 +763,26 @@ kbd {
   padding: 13px 12px 13px 17px;
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 16px;
-  transition: background-color .16s ease, box-shadow .16s ease;
 }
 
-.project:hover,
-.project:focus-within,
-.project:target {
-  background: var(--panel);
-  box-shadow: inset 2px 0 var(--accent);
+.project::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, #b2db4a13 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at left center, #b7eb5017, transparent 72%);
+  mask-image: linear-gradient(90deg, #000 42%, #0007);
+  opacity: 0;
+  transform: scaleY(.86);
+  transition: opacity 280ms steps(8, end), transform 280ms ease-in-out;
+  pointer-events: none;
+  content: "";
+}
+
+.project:is(:hover, :focus-within)::before {
+  opacity: 1;
+  transform: scaleY(1);
 }
 
 .project-info h4 {
@@ -777,6 +791,12 @@ kbd {
   line-height: 1.12;
   letter-spacing: -.034em;
   overflow-wrap: anywhere;
+  transition: color 220ms ease-in-out, text-shadow 220ms ease-in-out;
+}
+
+.project:is(:hover, :focus-within) .project-info h4 {
+  color: #e3ffad;
+  text-shadow: 0 0 9px #c0f23c65;
 }
 
 .project-info p {
