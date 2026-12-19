@@ -80,7 +80,7 @@ function renderSection(section) {
 }
 
 function renderMap(projects) {
-  const branches = projects.slice(0, 8);
+  const branches = projects.slice(0, 9);
   if (!branches.length) return '';
 
   const columns = 24;

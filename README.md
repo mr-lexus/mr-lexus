@@ -16,6 +16,7 @@ Tools, research, and experiments.
 - [**Product Foundation**](<https://github.com/mr-lexus/ProductFoundation>) — A TypeScript foundation for long-lived apps across web, mobile, and desktop.
 - [**RuntimeHell**](<https://github.com/mr-lexus/RuntimeHell>) — Run JavaScript and TypeScript across engines, inspect their behavior, and compare performance. · [Website ↗](<https://mr-lexus.github.io/RuntimeHell/>)
 - [**ACC Ovelair**](<https://github.com/mr-lexus/ACCOvelair>) — A customizable Windows HUD for Assetto Corsa Competizione, with radar, timing, and telemetry. · [Website ↗](<https://mr-lexus.github.io/ACCOvelair/>)
+- [**SimGym**](<https://github.com/mr-lexus/SimGym>) — Practise braking, trail braking and throttle control offline on Windows with sim racing pedals or a gamepad. · [Website ↗](<https://mr-lexus.github.io/SimGym/>)
 
 ## Proprietary
 

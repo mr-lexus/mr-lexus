@@ -61,5 +61,13 @@
     "visibility": "open",
     "repository": "https://github.com/mr-lexus/ACCOvelair",
     "website": "https://mr-lexus.github.io/ACCOvelair/"
+  },
+  {
+    "name": "SimGym",
+    "description": "Practise braking, trail braking and throttle control offline on Windows with sim racing pedals or a gamepad.",
+    "type": "Desktop app",
+    "visibility": "open",
+    "repository": "https://github.com/mr-lexus/SimGym",
+    "website": "https://mr-lexus.github.io/SimGym/"
   }
 ]

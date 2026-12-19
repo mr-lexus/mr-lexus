@@ -37,15 +37,16 @@
         <header class="map-bar">
           <h2 id="map-heading"><span class="led" aria-hidden="true"></span> Repository map</h2>
           <button class="map-replay terminal-button" type="button" aria-label="Replay map animation" hidden>
-            <span aria-hidden="true"><span class="map-linked">08</span> linked</span><span class="map-restart" aria-hidden="true">↻</span>
+            <span aria-hidden="true"><span class="map-linked">09</span> linked</span><span class="map-restart" aria-hidden="true">↻</span>
           </button>
         </header>
-        <div class="map-plot" style="--lanes:8;--root-row:7;--columns:24">
+        <div class="map-plot" style="--lanes:9;--root-row:8;--columns:24">
           <div class="map-routing" aria-hidden="true">
             <div class="map-wiring">
-              <span class="map-trunk"><span>▸■</span>──┼──┼──┼──┼</span>
+              <span class="map-trunk"><span>▸■</span>──┼──┼──┼──┼───</span>
               <div class="map-wire" style="--column:4;--lane:0;--stem-row:1" data-rises>
                 <pre class="map-stem">│
+│
 │
 │
 │
@@ -57,34 +58,44 @@
                 <pre class="map-stem">│
 │
 │
+│
 │</pre>
                 <span class="map-arm">┌────────────────</span>
               </div>
               <div class="map-wire" style="--column:10;--lane:2;--stem-row:5" data-rises>
                 <pre class="map-stem">│
+│
 │</pre>
                 <span class="map-arm">┌─────────────</span>
               </div>
               <div class="map-wire" style="--column:13;--lane:3;--stem-row:7" data-rises>
+                <pre class="map-stem">│</pre>
                 <span class="map-arm">┌──────────</span>
               </div>
-              <div class="map-wire" style="--column:13;--lane:4;--stem-row:8">
+              <div class="map-wire" style="--column:16;--lane:4;--stem-row:9">
+                <span class="map-arm">────────</span>
+              </div>
+              <div class="map-wire" style="--column:13;--lane:5;--stem-row:9">
+                <pre class="map-stem">│</pre>
                 <span class="map-arm">└──────────</span>
               </div>
-              <div class="map-wire" style="--column:10;--lane:5;--stem-row:8">
+              <div class="map-wire" style="--column:10;--lane:6;--stem-row:9">
                 <pre class="map-stem">│
+│
 │</pre>
                 <span class="map-arm">└─────────────</span>
               </div>
-              <div class="map-wire" style="--column:7;--lane:6;--stem-row:8">
+              <div class="map-wire" style="--column:7;--lane:7;--stem-row:9">
                 <pre class="map-stem">│
+│
 │
 │
 │</pre>
                 <span class="map-arm">└────────────────</span>
               </div>
-              <div class="map-wire" style="--column:4;--lane:7;--stem-row:8">
+              <div class="map-wire" style="--column:4;--lane:8;--stem-row:9">
                 <pre class="map-stem">│
+│
 │
 │
 │
@@ -119,6 +130,9 @@
             <li style="--lane:7">
               <a class="map-branch" href="#project-8" data-type="Desktop app" title="ACC Ovelair"><span class="map-node" aria-hidden="true">◉</span><span class="map-name">ACC Ovelair</span><span class="map-enter" aria-hidden="true">↳</span></a>
             </li>
+            <li style="--lane:8">
+              <a class="map-branch" href="#project-9" data-type="Desktop app" title="SimGym"><span class="map-node" aria-hidden="true">◉</span><span class="map-name">SimGym</span><span class="map-enter" aria-hidden="true">↳</span></a>
+            </li>
           </ul>
         </div>
         <div class="map-bar map-readout">
@@ -132,8 +146,8 @@
       <h2 id="catalog-heading" class="sr-only">Projects</h2>
       <div class="toolbar" hidden>
         <div class="filters" role="group" aria-label="Filter projects">
-          <button class="terminal-button" type="button" data-filter="all" aria-pressed="true">All <span>08</span></button>
-          <button class="terminal-button" type="button" data-filter="open" aria-pressed="false">Open <span>08</span></button>
+          <button class="terminal-button" type="button" data-filter="all" aria-pressed="true">All <span>09</span></button>
+          <button class="terminal-button" type="button" data-filter="open" aria-pressed="false">Open <span>09</span></button>
           <button class="terminal-button" type="button" data-filter="proprietary" aria-pressed="false">Proprietary <span>00</span></button>
         </div>
         <div class="search">
@@ -237,6 +251,17 @@
             <div class="project-links">
               <a class="project-link terminal-button" href="https://mr-lexus.github.io/ACCOvelair/" aria-label="Website for ACC Ovelair">Website <span aria-hidden="true">↗</span></a>
               <a class="project-link terminal-button" href="https://github.com/mr-lexus/ACCOvelair" aria-label="Source for ACC Ovelair">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="project" id="project-9" data-search="SimGym SimGym Desktop app Practise braking, trail braking and throttle control offline on Windows with sim racing pedals or a gamepad." tabindex="-1">
+            <div class="project-info">
+              <h4>SimGym</h4>
+              <p>Practise braking, trail braking and throttle control offline on Windows with sim racing pedals or a gamepad.</p>
+            </div>
+            <span class="type">Desktop app</span>
+            <div class="project-links">
+              <a class="project-link terminal-button" href="https://mr-lexus.github.io/SimGym/" aria-label="Website for SimGym">Website <span aria-hidden="true">↗</span></a>
+              <a class="project-link terminal-button" href="https://github.com/mr-lexus/SimGym" aria-label="Source for SimGym">Source <span aria-hidden="true">↗</span></a>
             </div>
           </li>
         </ul>
