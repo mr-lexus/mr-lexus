@@ -55,12 +55,12 @@
     "website": "https://mr-lexus.github.io/RuntimeHell/"
   },
   {
-    "name": "ACC Ovelair",
-    "description": "A customizable Windows HUD for Assetto Corsa Competizione, with radar, timing, and telemetry.",
+    "name": "Ovelair",
+    "description": "Customize your Windows HUD for Assetto Corsa and Assetto Corsa Competizione with radar, timing, and telemetry widgets.",
     "type": "Desktop app",
     "visibility": "open",
-    "repository": "https://github.com/mr-lexus/ACCOvelair",
-    "website": "https://mr-lexus.github.io/ACCOvelair/"
+    "repository": "https://github.com/mr-lexus/Ovelair",
+    "website": "https://mr-lexus.github.io/Ovelair/"
   },
   {
     "name": "SimGym",

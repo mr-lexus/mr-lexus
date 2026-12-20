@@ -15,7 +15,7 @@ Tools, research, and experiments.
 - [**Babel Hack**](<https://github.com/mr-lexus/babelhack>) — Translate system audio live and read the original speech and translation in an overlay. · [Website ↗](<https://mr-lexus.github.io/babelhack/>)
 - [**Product Foundation**](<https://github.com/mr-lexus/ProductFoundation>) — A TypeScript foundation for long-lived apps across web, mobile, and desktop.
 - [**RuntimeHell**](<https://github.com/mr-lexus/RuntimeHell>) — Run JavaScript and TypeScript across engines, inspect their behavior, and compare performance. · [Website ↗](<https://mr-lexus.github.io/RuntimeHell/>)
-- [**ACC Ovelair**](<https://github.com/mr-lexus/ACCOvelair>) — A customizable Windows HUD for Assetto Corsa Competizione, with radar, timing, and telemetry. · [Website ↗](<https://mr-lexus.github.io/ACCOvelair/>)
+- [**Ovelair**](<https://github.com/mr-lexus/Ovelair>) — Customize your Windows HUD for Assetto Corsa and Assetto Corsa Competizione with radar, timing, and telemetry widgets. · [Website ↗](<https://mr-lexus.github.io/Ovelair/>)
 - [**SimGym**](<https://github.com/mr-lexus/SimGym>) — Practise braking, trail braking and throttle control offline on Windows with sim racing pedals or a gamepad. · [Website ↗](<https://mr-lexus.github.io/SimGym/>)
 
 ## Proprietary
